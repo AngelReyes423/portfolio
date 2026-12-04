@@ -1,4 +1,4 @@
-import PopupWithForm from "../scripts/components/popupWithForm.js";
+import PopupWithForm from "../scripts/components/PopupWithForm.js";
 import UserInfo from "../scripts/components/UserInfo.js";
 import Card from "../scripts/components/Card.js";
 import Section from "../scripts/components/Section.js";
