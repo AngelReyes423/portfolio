@@ -1,0 +1,14 @@
+/* ===== MAIN CSS ===== */
+.main_picture {
+    width: 208px;
+    height: auto;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+.content {
+    width: 94%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 40px; 
+}

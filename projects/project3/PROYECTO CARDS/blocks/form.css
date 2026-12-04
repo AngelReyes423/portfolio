@@ -1,0 +1,91 @@
+/* ===== FORM CSS ===== */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+    width: 100%;
+}
+
+.form label {
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: -5px; 
+}
+
+.form input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box; 
+}
+
+.form input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 8px rgba(118, 87, 217, 0.3);
+}
+
+.form__actions {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.form__button {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.form__button:hover {
+    transform: translateY(-2px);
+}
+
+.form__button--save {
+    background-color: var(--accent-color);
+    color: #ffffff;
+}
+
+.form__button--save:hover {
+    background-color: var(--accent-hover);
+}
+
+.form__button--cancel {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 2px solid var(--border-color);
+}
+
+.form__button--cancel:hover {
+    background-color: var(--border-color);
+    color: var(--text-color);
+}
+.form__error {
+    color: #e74c3c;
+    font-size: 12px;
+    margin-top: -8px;
+    margin-bottom: 5px;
+    display: none; 
+}
+
+.form__error.visible {
+    display: block;
+}
+
+.form__input.invalid {
+    border-color: #e74c3c !important;
+    background-color: rgba(231, 76, 60, 0.05);
+}

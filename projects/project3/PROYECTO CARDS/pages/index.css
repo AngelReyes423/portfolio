@@ -1,0 +1,54 @@
+
+@import url(../blocks/header.css);
+@import url(../blocks/nav.css);
+@import url(../blocks/top.css);
+@import url(../blocks/main.css);
+@import url(../blocks/popup.css);
+@import url(../blocks/form.css);
+@import url(../blocks/cards.css);
+@import url(../blocks/card__container.css);
+@import url(..//blocks/tablet.css);
+@import url(..//blocks/mobile.css);
+@import url(../blocks/spinner.css);
+@import url(../blocks/footer.css);
+@import url(../blocks/buttons.css);
+
+:root {
+    --bg-color: #f4f0fa;      
+    --card-bg: #ffffff;       
+    --text-color: #241b38;   
+    --text-secondary: #6b5c8a; 
+    --accent-color: #7657d9;  
+    --accent-hover: #896be8;  
+    --border-color: #d1c4e9;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --top-bg: #ffffff;    
+}
+
+/*MODO OSCURO) */
+[data-theme="dark"] {
+    --bg-color: #120c1c;      
+    --card-bg: #1e142e;      
+    --text-color: #f4f0fa;  
+    --text-secondary: #bdb5d0; 
+    --accent-color: #9c7cff;   
+    --accent-hover: #b095ff;
+    --border-color: #3f3357;  
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --top-bg: #241b38;       
+}
+
+
+body {
+    max-width: 1200px;
+    min-width: 320px;
+    margin: 0 auto;
+    background-color: var(--bg-color); 
+    color: var(--text-color);          
+    
+
+    min-height: 100vh; 
+    
+  
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
