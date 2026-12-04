@@ -1,17 +1,14 @@
-import PopupWithForm from "../scripts/components/PopupWithForm.js";
+import PopupWithForm from "../scripts/components/popupWithForm.js";
 import UserInfo from "../scripts/components/UserInfo.js";
 import Card from "../scripts/components/Card.js";
 import Section from "../scripts/components/Section.js";
+import Popup from "../scripts/components/Popup.js";
 import Api from "./Api.js";
 
 const themeToggleBtn = document.getElementById("theme-toggle");
 const htmlElement = document.documentElement;
 
 const userInfoImage = document.querySelector(".top__image");
-const savedImage = localStorage.getItem("umaImage");
-if (savedImage) {
-    userInfoImage.src = savedImage;
-}
 const userInfoEdit = document.querySelector(".user__info--edit");
 const cardAddButton = document.querySelector(".card__button");
 const formName = document.querySelector(".form__name");
@@ -38,6 +35,12 @@ const api = new Api("https://6afca3a8892984c4494bd0a3.mockapi.io/umas/v1", showS
 const userInfo = new UserInfo(".top__container");
 let modoEdicion = false;
 
+// Recuperar imagen guardada
+const savedImage = localStorage.getItem("umaImage");
+if (savedImage) {
+    userInfoImage.src = savedImage;
+}
+
 // Temas
 const savedTheme = localStorage.getItem("theme") || "dark";
 htmlElement.setAttribute("data-theme", savedTheme);
@@ -50,16 +53,34 @@ themeToggleBtn.addEventListener("click", () => {
     localStorage.setItem("theme", newTheme); 
 });
 
+// --- CONFIGURACIÓN DEL POPUP DE INFO (VER MÁS) ---
+const infoPopup = new Popup("#info-popup");
+infoPopup.setEventListeners();
+
+const infoTitle = document.querySelector(".info-title");
+const infoImage = document.querySelector(".info-image");
+const infoDescription = document.querySelector(".info-description");
+
 // --- CONFIGURACIÓN DE SECTION ---
 const renderer = (uma) => {
-    const card = new Card(uma, "#card__template", (cardId, cardElement) => {
-        api.deleteCard(cardId)
-            .then(() => {
-                cardElement.remove();
-                console.log("Tarjeta eliminada");
-            })
-            .catch((err) => console.error("Error al eliminar:", err));
-    });
+    const card = new Card(
+        uma, 
+        "#card__template", 
+        (cardId, cardElement) => {
+            api.deleteCard(cardId)
+                .then(() => {
+                    cardElement.remove();
+                    console.log("Tarjeta eliminada");
+                })
+                .catch((err) => console.error("Error al eliminar:", err));
+        },
+        (data) => {
+            infoTitle.textContent = data.title;
+            infoImage.src = data.link;
+            infoDescription.textContent = data.description;
+            infoPopup.open();
+        }
+    );
     return card.generateCard();
 };
 
@@ -84,9 +105,9 @@ const popup = new PopupWithForm(".popup__overlay", (values) => {
         return; 
     }
 
-     if (modoEdicion) {
+    if (modoEdicion) {
         userInfo.setUserInfo(values.title, values.description);
-             userInfoImage.src = values.link;
+        userInfoImage.src = values.link;
         localStorage.setItem("umaImage", values.link);
     } else {
         api.createCard(values)

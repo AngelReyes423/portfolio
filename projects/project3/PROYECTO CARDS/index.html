@@ -1,34 +1,32 @@
 <!doctype html>
-<html lang="es" data-theme="dark"> 
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UmaGRAM</title>
+    <title>UmaGram</title>
     <link rel="stylesheet" href="./pages/index.css" />
-  
+   
 </head>
 
 <body>
 
- <header class="header">
-  
-    <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema">
-        <img src="./images/herta.gif" alt="Herta" class="herta-logo">
-    </button>
+    <header class="header">
+        <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema">
+            <img src="./images/herta.gif" alt="Herta" class="herta-logo">
+        </button>
 
+        <div class="header__brand">
+            <img src="./images/herradura.png" alt="UmaGram" class="header__brand-logo" />
+            <h1 class="header__title">Umagram</h1>
+        </div>
 
-    <div class="header__brand">
-        <img src="./images/herradura.png" alt="UmaGram" class="header__brand-logo" />
-        <h1 class="header__title">Umagram</h1>
-    </div>
+        <nav class="nav">
+            <ul class="nav__links">
+                <li class="nav__link">Iniciar sesión</li>
+            </ul>
+        </nav>
+    </header>
 
-  
-    <nav class="nav">
-        <ul class="nav__links">
-            <li class="nav__link">Iniciar sesión</li>
-        </ul>
-    </nav>
-</header>
     <main class="main">
         <section class="top">
             <div class="top__container">
@@ -49,36 +47,48 @@
         </section>
     </main>
 
-
-    <div id="spinner" class="spinner-overlay">
+    <div class="spinner-overlay" id="spinner">
         <div class="spinner"></div>
     </div>
 
-    <!-- POPUP -->
     <div class="popup__overlay" id="popupOverlay">
         <div class="popup">
             <div class="popup__title">
                 <h2 class="popup__title-text">Añade uma</h2>
             </div>
             <div class="popup__content">
-<form action="" class="form" id="profile-form">
-    <label for="name">Nombre</label>
-    <input type="text" class="form__name form__input" name="title" id="name" required minlength="2" maxlength="30" />
-    <span class="form__error" id="error-name">El nombre es obligatorio</span>
+                <form action="" class="form" id="profile-form">
+                    <label for="name">Nombre</label>
+                    <input type="text" class="form__name form__input" name="title" id="name" required minlength="2" maxlength="30" />
+                    <span class="form__error" id="error-name">El nombre es obligatorio</span>
 
-    <label for="description">Descripción</label>
-    <input type="text" class="form__description form__input" name="description" id="description" required minlength="2" maxlength="100" />
-    <span class="form__error" id="error-description">La descripción es obligatoria</span>
+                    <label for="description">Descripción</label>
+                  <input type="text" class="form__description form__input" name="description" id="description" required minlength="2" />
+                    <span class="form__error" id="error-description">La descripción es obligatoria</span>
 
-    <label for="image">URL de imagen</label>
-    <input type="url" class="form__image form__input" name="link" id="image" required />
-    <span class="form__error" id="error-image">La URL es obligatoria</span>
+                    <label for="image">URL de imagen</label>
+                    <input type="url" class="form__image form__input" name="link" id="image" required />
+                    <span class="form__error" id="error-image">La URL es obligatoria</span>
 
-    <div class="form__actions">
-        <button class="form__button form__button--save" type="submit" id="save-btn" disabled>Guardar</button>
-        <button class="form__button form__button--cancel popup__close" type="button">Cancelar</button>
+                    <div class="form__actions">
+                        <button class="form__button form__button--save" type="submit" id="save-btn" disabled>Guardar</button>
+                        <button class="form__button form__button--cancel popup__close" type="button">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
-</form>
+
+    <div class="popup__overlay" id="info-popup">
+        <div class="popup">
+            <div class="popup__title">
+                <h2 class="popup__title-text info-title">Nombre de la Uma</h2>
+            </div>
+            <div class="popup__content">
+            <img src="" class="info-image" alt="" />
+<p class="info-description">Descripción...</p>
+       
+                <button class="form__button form__button--cancel popup__close" type="button">Cerrar</button>
             </div>
         </div>
     </div>
@@ -86,21 +96,31 @@
     <section class="content">
         <div class="card__container"></div>
     </section>
-<template id="card__template">
-    <div class="cards">
-        <h2 class="card__title">Omar Reyes</h2>
-        <img src="" class="card__image" alt="" />
-        <p class="card__description">Student</p>
-        <div class="card__actions">
-         
-            <button class="card__like" type="button">♡</button>
+
+    <template id="card__template">
+        <div class="cards">
+            <h2 class="card__title">Omar Reyes</h2>
             
-            <button class="card__details" type="button"> Ver más</button>
-            
-            <button class="card__delete" type="button">🗑️</button>
+            <div class="card__image-container">
+                <img src="" class="card__image" alt="" />
+                <div class="heart-animation">♥</div>
+            </div>
+
+      <p class="card__description">Haz clic en "Ver más" para ver el perfil</p>
+
+            <div class="card__actions">
+                <button class="card__like" type="button">
+                    <span class="card__like-icon">♡</span>
+                    <span class="card__like-count">0</span>
+                </button>
+                
+                <button class="card__details" type="button">Ver más</button>
+                
+                <button class="card__delete" type="button">🗑️</button>
+            </div>
         </div>
-    </div>
-</template>
+    </template>
+
     <footer>
         <p class="footer__text">
             © 2026 Angel Omar Reyes Garcia. Todos los derechos reservados.
